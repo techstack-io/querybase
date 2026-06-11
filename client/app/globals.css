@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand palette — derived from the Querybase logo */
+  --color-bg: #ffffff;
+  --color-bg2: #f4f7ef;
+  --color-forest: #0e2c1c;
+  --color-ink: #15331f;
+  --color-ink2: #264a36;
+  --color-body: #3f5a49;
+  --color-muted: #6b8473;
+  --color-pine: #1a7727;
+  --color-leaf: #39a650;
+  --color-leafdeep: #2f8f49;
+  --color-lime: #77bd20;
+  --color-ondark: #7fd693;
+  --color-line: rgba(20, 51, 31, 0.12);
+  --color-line2: rgba(20, 51, 31, 0.07);
+
+  /* Type roles — wired to next/font variables set in layout.tsx */
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-plex-sans), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--color-bg);
+    color: var(--color-body);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  :where(a, button):focus-visible {
+    outline: 2px solid var(--color-leaf);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+/* Demand-field signature: staggered pop-in for each question node.
+   `backwards` fill keeps nodes hidden during their delay; with no JS
+   the nodes simply render at their natural (visible) state. */
+@keyframes node-in {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.node-anim {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(119, 189, 32, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(119, 189, 32, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(119, 189, 32, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .node-anim {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
