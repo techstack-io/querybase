@@ -1,6 +1,6 @@
 """Process-local cache of per-site search indexes."""
 
-from .search import SiteIndex
+from app.pipeline.search import SiteIndex
 
 _indexes: dict[int, SiteIndex] = {}
 

@@ -7,8 +7,8 @@ key and implement `_llm_answer` — the retrieved passages are the context to pa
 
 import re
 
-from ..config import settings
-from .search import SiteIndex, fallback_topic
+from app.config import settings
+from app.pipeline.search import SiteIndex, fallback_topic
 
 
 def _first_sentences(text: str, max_chars: int = 320) -> str:

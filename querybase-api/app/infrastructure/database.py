@@ -2,7 +2,7 @@ from collections.abc import Iterator
 
 from sqlmodel import Session, SQLModel, create_engine
 
-from .config import settings
+from app.config import settings
 
 _connect_args = (
     {"check_same_thread": False} if settings.database_url.startswith("sqlite") else {}
@@ -12,7 +12,7 @@ engine = create_engine(settings.database_url, echo=False, connect_args=_connect_
 
 def init_db() -> None:
     # Import models so their tables are registered on SQLModel.metadata.
-    from . import models  # noqa: F401
+    from app.infrastructure import database_models  # noqa: F401
 
     SQLModel.metadata.create_all(engine)
 

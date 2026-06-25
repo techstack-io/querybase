@@ -1,8 +1,8 @@
 from sqlmodel import Session, select
 
-from ..models import Chunk, Page
-from . import store
-from .search import SiteIndex
+from app.infrastructure.database_models import Chunk, Page
+from app.infrastructure import store
+from app.pipeline.search import SiteIndex
 
 
 def build_index(session: Session, site_id: int) -> SiteIndex:

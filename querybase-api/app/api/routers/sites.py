@@ -3,12 +3,12 @@ from urllib.parse import urlparse
 from fastapi import APIRouter, Depends, HTTPException
 from sqlmodel import Session, func, select
 
-from ..config import settings
-from ..database import get_session
-from ..models import Chunk, Page, Site
-from ..schemas import SiteCreate, SiteOut
-from ..services import indexing
-from ..services.crawler import chunk_text, crawl
+from app.config import settings
+from app.infrastructure.database import get_session
+from app.infrastructure.database_models import Chunk, Page, Site
+from app.schemas import SiteCreate, SiteOut          # ⚠️ see note — unresolved
+from app.infrastructure import indexing
+from app.infrastructure.crawler import chunk_text, crawl
 
 router = APIRouter(prefix="/api/sites", tags=["sites"])
 

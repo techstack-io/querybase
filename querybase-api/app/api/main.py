@@ -3,10 +3,9 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from .config import settings
-from .database import init_db
-from .routers import insights, sites
-
+from app.config import settings
+from app.infrastructure.database import init_db
+from app.api.routers import insights, sites
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):

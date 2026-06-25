@@ -9,7 +9,7 @@ if _db and os.path.exists(_db):
 
 from fastapi.testclient import TestClient  # noqa: E402
 
-from app.main import app  # noqa: E402
+from app.api.main import app  # noqa: E402
 
 DOCS = [
     {

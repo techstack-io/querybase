@@ -1,8 +1,8 @@
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlmodel import Session, select
 
-from ..database import get_session
-from ..models import Question, Site
+from app.infrastructure.database import get_session
+from app.infrastructure.database_models import Question, Site
 from ..schemas import (
     AskRequest,
     AskResponse,
@@ -10,8 +10,8 @@ from ..schemas import (
     QuestionOut,
     Recommendation,
 )
-from ..services import analytics, indexing
-from ..services.answerer import answer_question
+from app.infrastructure import analytics, indexing
+from app.pipeline.answerer import answer_question
 
 router = APIRouter(prefix="/api/sites", tags=["insights"])
 

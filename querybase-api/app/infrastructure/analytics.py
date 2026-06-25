@@ -3,7 +3,7 @@
 from collections import defaultdict
 from collections.abc import Iterable
 
-from ..models import Question
+from app.infrastructure.database_models import Question
 
 
 def demand_clusters(questions: Iterable[Question]) -> list[dict]:
