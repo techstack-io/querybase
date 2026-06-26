@@ -5,6 +5,7 @@ const links: [string, string][] = [
   ["The gap", "#problem"],
   ["How it works", "#how"],
   ["Vision", "#vision"],
+  ["Live demo", "/demo"],
 ];
 
 export default function Navbar() {
