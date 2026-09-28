@@ -30,8 +30,8 @@ export function Button({ href, children, variant = "primary" }: ButtonProps) {
     "inline-flex items-center gap-2.5 rounded-[9px] border px-6 py-3.5 font-sans text-base transition-[transform,box-shadow,background-color,border-color] duration-200";
   const styles =
     variant === "primary"
-      ? "border-transparent bg-lime font-semibold text-forest hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(119,189,32,0.34)]"
-      : "border-line bg-transparent font-medium text-ink hover:border-leaf hover:bg-[rgba(57,166,80,0.07)]";
+      ? "border-transparent bg-[#023C49] font-semibold text-white hover:-translate-y-0.5 hover:bg-[#438F8A] hover:shadow-[0_12px_28px_rgba(84,169,163,0.28)]"
+      : "border-[#54A9A3]/40 bg-transparent font-medium text-ink hover:border-[#54A9A3] hover:bg-[#54A9A3]/10";
   return (
     <Link href={href} className={`${base} ${styles}`}>
       {children}

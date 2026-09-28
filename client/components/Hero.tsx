@@ -1,11 +1,7 @@
+import Image from "next/image";
 import Container from "./Container";
 import Eyebrow from "./Eyebrow";
 import { Button, ArrowIcon } from "./Button";
-import DemandField from "./DemandField";
-import Container from "./Container";
-import Eyebrow from "./Eyebrow";
-import { Button, ArrowIcon } from "./Button";
-import DemandField from "./DemandField";
 
 export default function Hero() {
   return (
@@ -20,43 +16,47 @@ export default function Hero() {
         "
       />
 
-      {/* Subtle brand glows */}
+      {/* Subtle background accents */}
       <div
         aria-hidden
         className="
           pointer-events-none absolute inset-0
-          bg-[radial-gradient(700px_520px_at_82%_42%,rgba(84,169,163,0.16),transparent_62%),radial-gradient(500px_400px_at_8%_5%,rgba(255,202,18,0.12),transparent_60%)]
+          bg-[radial-gradient(700px_520px_at_82%_42%,rgba(84,169,163,0.13),transparent_62%),radial-gradient(500px_400px_at_8%_5%,rgba(255,202,18,0.10),transparent_60%)]
         "
       />
 
       <Container
         className="
-          relative grid grid-cols-[1.02fr_0.98fr]
-          items-center gap-[64px]
+          relative grid min-h-[610px]
+          grid-cols-[1.02fr_0.98fr]
+          items-center gap-[70px]
+          max-[880px]:min-h-0
           max-[880px]:grid-cols-1
           max-[880px]:gap-12
         "
       >
-        {/* Copy */}
-        <div className="max-w-[610px]">
+        {/* Left */}
+        <div className="relative z-10 max-w-[610px]">
           <Eyebrow>Turn your knowledge into answers</Eyebrow>
+      <h1
+        className="
+          mt-6 mb-[24px]
+          font-display
+          text-[clamp(28px,3.3vw,46px)]
+          font-semibold
+          leading-[1.04]
+          tracking-[-0.035em]
+          text-ink
+        "
+      >
+        <span className="block whitespace-nowrap">
+          Your website has the answers.
+        </span>
 
-          <h1
-            className="
-              mt-6 mb-[24px]
-              font-display
-              text-[clamp(46px,5.4vw,76px)]
-              font-semibold
-              leading-[1.01]
-              tracking-[-0.035em]
-              text-ink
-            "
-          >
-            Your website already has the answers.
-            <span className="mt-1 block text-[#54A9A3]">
-              Protolithic finds them.
-            </span>
-          </h1>
+        <span className="mt-1 block whitespace-nowrap text-[#54A9A3]">
+          Protolithic finds them.
+        </span>
+      </h1>
 
           <p className="max-w-[550px] text-[19px] leading-[1.65] text-body">
             Turn your website, product catalog, and documentation into an
@@ -64,59 +64,72 @@ export default function Hero() {
             answers and shows you what they&apos;re actually looking for.
           </p>
 
-          <div className="mt-[36px] flex flex-wrap gap-3.5">
+          <div className="mt-[36px] flex flex-wrap gap-3.5 ">
             <Button href="#connect">
-              Connect your website <ArrowIcon />
+              Connect your website
+              <ArrowIcon />
             </Button>
 
             <Button href="#how" variant="ghost">
               See how it works
             </Button>
           </div>
-
-          <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[13px] text-body/70">
-            <span>No site migration</span>
-            <span>No search replacement</span>
-            <span>Grounded in your content</span>
-          </div>
         </div>
 
-        {/* Product demonstration */}
-        <DemandField />
-      </Container>
-    </section>
-  );
-}
-export default function Hero() {
-  return (
-    <section className="relative overflow-hidden py-[84px] max-[880px]:py-[56px] max-[880px]:pb-[70px]">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(680px_520px_at_80%_40%,rgba(57,166,80,0.10),transparent_62%),radial-gradient(520px_420px_at_6%_4%,rgba(119,189,32,0.07),transparent_60%)]"
-      />
-      <Container className="relative grid grid-cols-[1.02fr_0.98fr] items-center gap-[54px] max-[880px]:grid-cols-1 max-[880px]:gap-10">
-        <div className="max-w-[560px]">
-          <Eyebrow>A Traceable Knowledge System</Eyebrow>
-          <h1 className="mt-6 mb-[22px] font-display text-[clamp(44px,5.4vw,72px)] font-medium leading-[1.04] tracking-[-0.01em] text-ink">
-            Every question your visitors ask is a{" "}
-            <em className="italic text-leaf">signal</em>.
-          </h1>
-          <p className="max-w-[500px] text-[19px] text-body">
-            Querybase answers visitors from your website&apos;s own content — then
-            shows you what people are trying to learn, and where your content meets
-            that demand or falls short.
-          </p>
-          <div className="mt-[34px] flex flex-wrap gap-3.5">
-            <Button href="#connect">
-              Connect your website <ArrowIcon />
-            </Button>
-            <Button href="#how" variant="ghost">
-              See how it works
-            </Button>
-          </div>
-        </div>
+        {/* Right: Protolithic brand mark */}
+        <div className="relative flex min-h-[520px] items-center justify-center max-[880px]:min-h-[380px]">
+          
+          {/* Blueprint circles */}
+          <div
+            aria-hidden
+            className="
+              absolute
+              h-[460px] w-[460px]
+              rounded-full
+              border border-black/[0.06]
+            "
+          />
 
-        <DemandField />
+          <div
+            aria-hidden
+            className="
+              absolute
+              h-[340px] w-[340px]
+              rounded-full
+              border border-[#54A9A3]/15
+            "
+          />
+
+          {/* Horizontal construction line */}
+          <div
+            aria-hidden
+            className="
+              absolute left-[5%] right-[5%] top-1/2
+              border-t border-dashed border-black/[0.08]
+            "
+          />
+
+          {/* Vertical construction line */}
+          <div
+            aria-hidden
+            className="
+              absolute bottom-[5%] top-[5%] left-1/2
+              border-l border-dashed border-black/[0.08]
+            "
+          />
+
+          {/* Main logo */}
+          <div className="relative z-10 w-full max-w-[470px]">
+            <Image
+              src="/protolithic-logo.png"
+              alt="Protolithic"
+              width={700}
+              height={700}
+              priority
+              className="h-auto w-full object-contain"
+            />
+          </div>    
+        </div>
       </Container>
     </section>
   );
